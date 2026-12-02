@@ -23,14 +23,13 @@ const initialTrips=[
 ["15:30","現地解散","お疲れさまでした"]
 ],note:"雨引観音は坂東三十三観音霊場の第24番札所。",map:"道の駅 那須与一の郷 大田原市"},
 {id:"may16",date:"5/16",day:"日",title:"三浦半島編",area:"横須賀・三浦方面",items:[
-["9:00","首都高湾岸線 大黒PA【集合】","神奈川県横浜市鶴見区大黒ふ頭15"],
-["9:40〜10:30","横須賀ドブ板通り【散策】","駐車場：ONE PARK 横須賀本町2丁目／横須賀市本町2丁目13-2"],
-["10:40〜11:40","うみかぜ公園【散策】","横須賀市平成町3-23／046-826-2899"],
+["9:00","首都高湾岸線 大黒PA【集合】","神奈川県横浜市"],
+["9:40〜10:30","横須賀ドブ板通り【散策】","駐車場：ONE PARK横須賀本町2丁目／横須賀市本町2丁目13-2"],
+["10:40〜11:40","うみかぜ公園【散策】","横須賀市平成町3-23／046-826-2899。海辺の公園を散策"],
 ["12:30〜13:30","三崎港 海の幸【昼食】","三浦市三崎3-12-14／046-881-3170"],
 ["13:40〜14:40","うらりマルシェ【買い物】","三浦市三崎5-3-1／046-881-6721"],
-["15:00〜16:00","#ジハングン ヨコスカ【散策】","北下浦海岸通り臨時駐車場／横須賀市野比2-9-9"],
-["15:00〜16:00","くりはま花の国【散策】","横須賀市神明町1／第1駐車場／046-833-8282"]
-],note:"添付の行程表に基づく予定です。最後の2か所は行程表で同じ15:00〜16:00の時間帯に記載されています。移動時間を含めた詳細は主催者からの案内をご確認ください。",map:"横須賀ドブ板通り"},
+["15:10〜16:00","くりはま花の国【散策・終了予定】","第1駐車場／横須賀市神明町1／046-833-8282"]
+],note:"ワンコはリードやカートを活用し、各施設のルールに従って散策。昼食・買い物の際はワンコ同伴条件を事前にご確認ください。",map:"横須賀ドブ板通り"},
 {id:"jun6",date:"6/6",day:"日",title:"佐原編",area:"千葉県香取市方面",items:[
 ["10:00〜11:30","水郷佐原あやめパーク【現地入口集合】","香取市扇島1837-2／0478-56-0411"],
 ["11:50","東海パーキング【駐車】","香取市イ485-2"],
@@ -39,10 +38,18 @@ const initialTrips=[
 ["14:00〜15:00","佐原散策＆買物","cafe netemoで着物に着替え"],
 ["15:30〜16:00","道の駅 水の郷 佐原","香取市佐原イ3981-2"]
 ],note:"佐原の水郷と小江戸の町並みを満喫しましょう。",map:"水郷佐原あやめパーク 香取市"}
+,
+{id:"sep5",date:"9/5",day:"日",title:"梨狩り編",area:"松戸・柴又方面",flyer:"pear_2027-09-05.png",items:[
+["09:50","野口農園【現地集合】","千葉県松戸市六実3丁目51-1／047-387-6639。10:00から梨狩り開始。ワンコカートのみOK"],
+["11:30","しろいぬカフェ【昼食】","千葉県松戸市五香3丁目7-1／047-710-9980。チキンカレーが人気。ドッグラン併設"],
+["13:30","セブンイレブン 松戸小山店【買い物】","松戸市小山495-1"],
+["14:00","柴又帝釈天【参拝・散策】","東京都葛飾区柴又。お詣りと参道散策"],
+["15:00","柴又駅近くで買い物","①八百勝（都内一安い八百屋） ②福茂 柴又店（焼き鳥テイクアウト5本で千円）"]
+],note:"みんなで楽しい思い出をいっぱい作ろうね♪",map:"野口農園 松戸市六実"},
 ];
 const KEY="tsudoiToursV7";
 let trips=loadTrips();
-function loadTrips(){try{const old=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("tsudoiToursV6"));if(Array.isArray(old)&&old.length)return old.map(t=>{if(t.id==="feb7")return {...t,...initialTrips[0]};if(t.id==="may16")return {...t,...initialTrips.find(x=>x.id==="may16")};return t});return initialTrips}catch{return initialTrips}}
+function loadTrips(){try{const old=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("tsudoiToursV6"));if(Array.isArray(old)&&old.length){const merged=old.map(t=>{const fresh=initialTrips.find(x=>x.id===t.id);return fresh?{...t,...fresh}:t});initialTrips.forEach(t=>{if(!merged.some(x=>x.id===t.id))merged.push(t)});return merged}return initialTrips}catch{return initialTrips}}
 function saveTrips(){localStorage.setItem(KEY,JSON.stringify(trips))}
 const $=s=>document.querySelector(s), list=$("#trip-list");
 function mapUrl(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
@@ -50,7 +57,7 @@ function renderTrips(){list.innerHTML=trips.map((t,i)=>`<button class="trip" dat
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function tripText(t){return `【つどいツアーズ】${t.title}\n2027年 ${t.date}（${t.day}）／${t.area}\n${t.items.map(x=>`${x[0]} ${x[1]} ${x[2]}`).join("\n")}\n${t.note}`;}
 async function shareText(text){if(navigator.share){try{await navigator.share({title:"つどいツアーズ",text});return}catch(e){if(e.name==="AbortError")return}}try{await navigator.clipboard.writeText(text);alert("共有用の文章をコピーしました。LINEなどに貼り付けて送れます。")}catch{prompt("この文章をコピーして共有してください",text)}}
-function showTrip(i){const t=trips[i];$("#panel-title").textContent=t.title;$("#panel-body").innerHTML=`<p><b>2027年 ${esc(t.date)}（${esc(t.day)}）</b>　${esc(t.area)}</p><p class="subhead">旅行行程</p>${t.items.map(x=>`<div class="dayitem"><b>${esc(x[0])}　${esc(x[1])}</b><p>${esc(x[2])}</p><a class="maplink" target="_blank" rel="noopener" href="${mapUrl(x[1]+" "+x[2])}">📍 地図を開く</a></div>`).join("")}<p class="muted">${esc(t.note)}</p><a class="maplink" target="_blank" rel="noopener" href="${mapUrl(t.map)}">🗺️ 主な目的地</a><button class="action primary" id="share-trip">共有する</button>`;$("#share-trip").onclick=()=>shareText(tripText(t));$("#panel").scrollIntoView({behavior:"smooth"});}
+function showTrip(i){const t=trips[i];$("#panel-title").textContent=t.title;$("#panel-body").innerHTML=`${t.flyer?`<img src="./${esc(t.flyer)}" alt="${esc(t.title)} 行程表" style="display:block;width:100%;height:auto;border-radius:16px;margin:0 0 16px">`:""}<p><b>2027年 ${esc(t.date)}（${esc(t.day)}）</b>　${esc(t.area)}</p><p class="subhead">旅行行程</p>${t.items.map(x=>`<div class="dayitem"><b>${esc(x[0])}　${esc(x[1])}</b><p>${esc(x[2])}</p><a class="maplink" target="_blank" rel="noopener" href="${mapUrl(x[1]+" "+x[2])}">📍 地図を開く</a></div>`).join("")}<p class="muted">${esc(t.note)}</p><a class="maplink" target="_blank" rel="noopener" href="${mapUrl(t.map)}">🗺️ 主な目的地</a><button class="action primary" id="share-trip">共有する</button>`;$("#share-trip").onclick=()=>shareText(tripText(t));$("#panel").scrollIntoView({behavior:"smooth"});}
 const checklist=["リード・ハーネス","お水・食器","フード・おやつ","トイレ用品・マナー袋","カート・キャリー","ワクチン等の必要書類","タオル・ウェットティッシュ","飼い主さんの持ち物"];
 function showPanel(key){let title="",body="";
 if(key==="checklist"){title="持ち物リスト";body=checklist.map((x,i)=>`<label class="checkrow"><input type="checkbox" data-check="${i}"> ${x}</label>`).join("")}
