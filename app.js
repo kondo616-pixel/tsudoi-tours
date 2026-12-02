@@ -1,8 +1,8 @@
 const initialTrips=[
 {id:"feb7",date:"2/7",day:"日",flyer:"strawberry_2027-02-07.png",title:"いちご狩り＆初詣＆合同誕生日会",area:"船橋・松戸・柴又方面",items:[
-["10:00〜11:00","いちごガーデン'ohelo papa'（オヘロパパ）【いちご狩り】","船橋市小野田町743／047-460-9122"],
+["10:00〜11:00","いちごガーデン'ohelo papa'（オヘロパパ）","船橋市小野田町743／047-460-9122"],
 ["12:00〜12:30","セブンイレブン 松戸小山店【買物】","松戸市小山495-1"],
-["12:40〜14:40","柴又帝釈天【参拝・買物】","東京都葛飾区柴又。焼き鳥・野菜・カレーなど"],
+["12:40〜14:40","柴又帝釈天【参拝・買物】","東京都葛飾区柴又"],
 ["15:00〜18:00","マカロニ市場 松戸店【食事・合同誕生日会】","松戸市松戸新田67-1／047-711-6136"]
 ],note:"一番人気・全11品ボリュームプラン 3,960円（税込）／人。乾杯ドリンク（スパークリングワイン・ハウスワイン・ソフトドリンクから選択）、選べるピッツァ、選べるパスタ、選べるパエリア、マカロニグラタン、生ハム盛り、ムールフリッツ、シーザーサラダ、市場サラダ、タコのカルパッチョ、ガーリックトースト、2種のアイスケーキ。",map:"いちごガーデン ohelo papa 船橋"},
 {id:"mar14",date:"3/14",day:"日",title:"千葉鋸山編",area:"千葉県・房総方面",flyer:"nokogiri_2027-03-14.png",items:[
@@ -72,7 +72,7 @@ function showTrip(i){const t=trips[i];$("#panel-title").textContent=t.title;$("#
 const checklist=["リード・ハーネス","お水・食器","フード・おやつ","トイレ用品・マナー袋","カート・キャリー","ワクチン等の必要書類","タオル・ウェットティッシュ","飼い主さんの持ち物"];
 function showPanel(key){let title="",body="";
 if(key==="checklist"){title="持ち物リスト";body=checklist.map((x,i)=>`<label class="checkrow"><input type="checkbox" data-check="${i}"> ${x}</label>`).join("")}
-if(key==="dogs"){title="ワンちゃん紹介";body="<p>🐶 桃　🐶 てん　🐶 タロー　🐶 じょんじょん</p><p class='muted'>旅の仲間たち。参加メンバーは旅行ごとに確認してください。</p>"}
+if(key==="dogs"){title="シーズーの仲間たち";body="<img src=\"./shih-tzu-pack.png\" alt=\"シーズー5匹のイラスト\" style=\"display:block;width:100%;height:auto;max-height:190px;object-fit:contain;margin:4px auto 14px\"><p><b>桃　てん　タロー　じょんじょん</b></p><p class='muted'>旅の仲間たち。みんなシーズーです。</p>"}
 if(key==="news"){title="お知らせ";body="<p>🔔 つどいツアーズへようこそ！</p><p class='muted'>集合時間・行程変更などの最新連絡は主催者からの案内をご確認ください。</p>"}
 if(key==="about"){title="アプリについて";body="<p>つどいツアーズは、ワンちゃんと飼い主さんの旅行を楽しく便利にするアプリです。</p><p class='muted'>このv7は端末内保存を中心とした試作版です。参加者全員で同じデータを共有するには、別途クラウドサーバーの設定が必要です。</p>"}
 if(key==="album"){title="旅行アルバム";body=`<p>写真をこの端末内に保存できます。</p><div class="toolbar"><input id="photo-input" type="file" accept="image/*" multiple><button class="action" id="clear-photos">写真を全削除</button></div><div id="photos" class="photos"></div><p class="muted">写真はこのブラウザ内に保存されます。ほかの参加者とは共有されません。</p>`}
