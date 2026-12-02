@@ -23,13 +23,14 @@ const initialTrips=[
 ["15:30","現地解散","お疲れさまでした"]
 ],note:"雨引観音は坂東三十三観音霊場の第24番札所。",map:"道の駅 那須与一の郷 大田原市"},
 {id:"may16",date:"5/16",day:"日",title:"三浦半島編",area:"横須賀・三浦方面",items:[
-["9:00","首都高湾岸線 大黒PA【集合】","神奈川県横浜市"],
-["9:40〜10:30","横須賀ドブ板通り【散策】","駐車場：ONE PARK横須賀本町2丁目／横須賀市本町2丁目13-2"],
-["10:40〜11:40","うみかぜ公園【散策】","横須賀市平成町3-23／046-826-2899。海辺の公園を散策"],
+["9:00","首都高湾岸線 大黒PA【集合】","神奈川県横浜市鶴見区大黒ふ頭15"],
+["9:40〜10:30","横須賀ドブ板通り【散策】","駐車場：ONE PARK 横須賀本町2丁目／横須賀市本町2丁目13-2"],
+["10:40〜11:40","うみかぜ公園【散策】","横須賀市平成町3-23／046-826-2899"],
 ["12:30〜13:30","三崎港 海の幸【昼食】","三浦市三崎3-12-14／046-881-3170"],
 ["13:40〜14:40","うらりマルシェ【買い物】","三浦市三崎5-3-1／046-881-6721"],
-["15:10〜16:00","くりはま花の国【散策・終了予定】","第1駐車場／横須賀市神明町1／046-833-8282"]
-],note:"ワンコはリードやカートを活用し、各施設のルールに従って散策。昼食・買い物の際はワンコ同伴条件を事前にご確認ください。",map:"横須賀ドブ板通り"},
+["15:00〜16:00","#ジハングン ヨコスカ【散策】","北下浦海岸通り臨時駐車場／横須賀市野比2-9-9"],
+["15:00〜16:00","くりはま花の国【散策】","横須賀市神明町1／第1駐車場／046-833-8282"]
+],note:"添付の行程表に基づく予定です。最後の2か所は行程表で同じ15:00〜16:00の時間帯に記載されています。移動時間を含めた詳細は主催者からの案内をご確認ください。",map:"横須賀ドブ板通り"},
 {id:"jun6",date:"6/6",day:"日",title:"佐原編",area:"千葉県香取市方面",items:[
 ["10:00〜11:30","水郷佐原あやめパーク【現地入口集合】","香取市扇島1837-2／0478-56-0411"],
 ["11:50","東海パーキング【駐車】","香取市イ485-2"],
@@ -41,7 +42,7 @@ const initialTrips=[
 ];
 const KEY="tsudoiToursV7";
 let trips=loadTrips();
-function loadTrips(){try{const old=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("tsudoiToursV6"));if(Array.isArray(old)&&old.length)return old.map(t=>t.id==="feb7"?{...t,...initialTrips[0]}:t);return initialTrips}catch{return initialTrips}}
+function loadTrips(){try{const old=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("tsudoiToursV6"));if(Array.isArray(old)&&old.length)return old.map(t=>{if(t.id==="feb7")return {...t,...initialTrips[0]};if(t.id==="may16")return {...t,...initialTrips.find(x=>x.id==="may16")};return t});return initialTrips}catch{return initialTrips}}
 function saveTrips(){localStorage.setItem(KEY,JSON.stringify(trips))}
 const $=s=>document.querySelector(s), list=$("#trip-list");
 function mapUrl(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
