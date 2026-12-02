@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tsudoi-tours-v12';
+const CACHE_NAME = 'tsudoi-tours-v13';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const ASSETS = [
   './manifest.webmanifest',
   './icon.svg',
   './pear_2027-09-05.png',
+  './miura_2027-05-16.png',
   './strawberry_2027-02-07.png',
   './nokogiri_2027-03-14.png',
   './nasu_2027-04-18.png',
