@@ -1,10 +1,10 @@
 const initialTrips=[
 {id:"feb7",date:"2/7",day:"日",title:"いちご狩り＆初詣＆合同誕生日会",area:"船橋・松戸・柴又方面",items:[
 ["10:00〜11:00","いちごガーデン'ohelo papa'（オヘロパパ）","船橋市小野田町743／047-460-9122"],
-["12:00〜14:00","マカロニ市場 松戸店【昼食・合同誕生日会】","松戸市松戸新田67-1／047-711-6136"],
-["14:10〜14:40","セブンイレブン 松戸小山店【買い物】","松戸市小山495-1"],
-["15:00〜16:00","柴又帝釈天【初詣】","東京都葛飾区柴又"]
-],note:"昼食：一番人気 全11品ボリュームプラン 3,960円（税込）／人。",map:"いちごガーデン ohelo papa 船橋"},
+["12:00〜12:30","セブンイレブン 松戸小山店【買物】","松戸市小山495-1"],
+["12:40〜14:40","柴又帝釈天【参拝・買物】","東京都葛飾区柴又"],
+["15:00〜18:00","マカロニ市場 松戸店【食事・合同誕生日会】","松戸市松戸新田67-1／047-711-6136"]
+],note:"一番人気・全11品ボリュームプラン 3,960円（税込）／人。乾杯ドリンク（スパークリングワイン・ハウスワイン・ソフトドリンクから選択）、選べるピッツァ、選べるパスタ、選べるパエリア、マカロニグラタン、生ハム盛り、ムールフリッツ、シーザーサラダ、市場サラダ、タコのカルパッチョ、ガーリックトースト、2種のアイスケーキ。",map:"いちごガーデン ohelo papa 船橋"},
 {id:"apr18",date:"4/18",day:"日",title:"那須編・1日目",area:"羽生・栃木・那須塩原方面",items:[
 ["9:00〜9:20","東北自動車道 羽生PA（下り）スターバックス前【集合】","埼玉県羽生市"],
 ["10:00〜11:30","蔵の街遊覧船【散策】","栃木市倭町2-6／0287-23-2003。ワンコと一緒に舟に乗って散策"],
@@ -39,8 +39,9 @@ const initialTrips=[
 ["15:30〜16:00","道の駅 水の郷 佐原","香取市佐原イ3981-2"]
 ],note:"佐原の水郷と小江戸の町並みを満喫しましょう。",map:"水郷佐原あやめパーク 香取市"}
 ];
-const KEY="tsudoiToursV6";let trips=loadTrips();
-function loadTrips(){try{const x=JSON.parse(localStorage.getItem(KEY));return Array.isArray(x)&&x.length?x:initialTrips}catch{return initialTrips}}
+const KEY="tsudoiToursV7";
+let trips=loadTrips();
+function loadTrips(){try{const old=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("tsudoiToursV6"));if(Array.isArray(old)&&old.length)return old.map(t=>t.id==="feb7"?{...t,...initialTrips[0]}:t);return initialTrips}catch{return initialTrips}}
 function saveTrips(){localStorage.setItem(KEY,JSON.stringify(trips))}
 const $=s=>document.querySelector(s), list=$("#trip-list");
 function mapUrl(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
@@ -54,7 +55,7 @@ function showPanel(key){let title="",body="";
 if(key==="checklist"){title="持ち物リスト";body=checklist.map((x,i)=>`<label class="checkrow"><input type="checkbox" data-check="${i}"> ${x}</label>`).join("")}
 if(key==="dogs"){title="ワンちゃん紹介";body="<p>🐶 桃　🐶 てん　🐶 タロー　🐶 じょんじょん</p><p class='muted'>旅の仲間たち。参加メンバーは旅行ごとに確認してください。</p>"}
 if(key==="news"){title="お知らせ";body="<p>🔔 つどいツアーズへようこそ！</p><p class='muted'>集合時間・行程変更などの最新連絡は主催者からの案内をご確認ください。</p>"}
-if(key==="about"){title="アプリについて";body="<p>つどいツアーズは、ワンちゃんと飼い主さんの旅行を楽しく便利にするアプリです。</p><p class='muted'>このv6は端末内保存を中心とした試作版です。参加者全員で同じデータを共有するには、別途クラウドサーバーの設定が必要です。</p>"}
+if(key==="about"){title="アプリについて";body="<p>つどいツアーズは、ワンちゃんと飼い主さんの旅行を楽しく便利にするアプリです。</p><p class='muted'>このv7は端末内保存を中心とした試作版です。参加者全員で同じデータを共有するには、別途クラウドサーバーの設定が必要です。</p>"}
 if(key==="album"){title="旅行アルバム";body=`<p>写真をこの端末内に保存できます。</p><div class="toolbar"><input id="photo-input" type="file" accept="image/*" multiple><button class="action" id="clear-photos">写真を全削除</button></div><div id="photos" class="photos"></div><p class="muted">写真はこのブラウザ内に保存されます。ほかの参加者とは共有されません。</p>`}
 if(key==="admin"){title="管理・バックアップ";body=`<p>旅行予定を編集したり、データをバックアップして別の端末へ引き継げます。</p><div class="toolbar"><button class="action primary" id="export-data">データを書き出す</button><label class="action">バックアップを読み込む<input id="import-data" type="file" accept="application/json" hidden></label><button class="action" id="reset-data">初期データに戻す</button></div><p class="subhead">旅行予定を編集</p><div id="edit-list"></div><p class="muted">変更はこの端末のブラウザに保存されます。読み込みは現在の旅行予定を置き換えます。</p>`}
 $("#panel-title").textContent=title;$("#panel-body").innerHTML=body;$("#panel").scrollIntoView({behavior:"smooth"});
