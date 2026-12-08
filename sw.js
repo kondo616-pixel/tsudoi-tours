@@ -7,13 +7,17 @@ const ASSETS = [
   './manifest.webmanifest',
   './icon.svg',
   './pear_2027-09-05.png',
-  './gunma_2027-09-26.png',
   './miura_2027-05-16.png',
   './strawberry_2027-02-07.png',
   './nokogiri_2027-03-14.png',
   './nasu_2027-04-18.png',
   './nasu_2027-04-19.png',
-  './sawara_2027-06-06.png'
+  './sawara_2027-06-06.png',
+  './dog_tsudoi.jpg',
+  './dog_ten.jpg',
+  './dog_taro.jpg',
+  './dog_jonjon.jpg',
+  './dog_momo.jpg'
 ];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {

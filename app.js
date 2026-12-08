@@ -57,17 +57,6 @@ const initialTrips=[
 ["14:00","柴又帝釈天【参拝・散策】","東京都葛飾区柴又。お詣りと参道散策"],
 ["15:00","柴又駅近くで買い物","①八百勝（都内一安い八百屋） ②福茂 柴又店（焼き鳥テイクアウト5本で千円）"]
 ],note:"みんなで楽しい思い出をいっぱい作ろうね♪",map:"野口農園 松戸市六実"},
-,{id:"sep26",date:"9/26",day:"日",title:"群馬編",area:"高崎・榛東・吉岡・伊香保・藤岡方面",flyer:"gunma_2027-09-26.png",items:[
-["8:00","高坂SA（下り）【現地集合】","関越自動車道 高坂サービスエリア（下り）"],
-["9:00〜9:30","少林山 達磨堂【参拝】","高崎市鼻高町296"],
-["10:30〜11:00","卯三郎こけし【買物】","北群馬郡榛東村長岡1591"],
-["11:00〜11:30","群馬まいたけセンター【買物】","北群馬郡吉岡町上野田1329-571"],
-["11:35〜12:40","庵古堂【昼食】","北群馬郡吉岡町上野田3362-4。水沢うどんと舞茸てんぷら"],
-["12:45〜13:15","水澤観世音【参拝】","渋川市伊香保町水沢214"],
-["13:30〜14:30","伊香保石段街【散策】","渋川市伊香保615"],
-["15:20〜16:20","道の駅 ららん藤岡【買物・現地解散】","藤岡市中1131-8"]
-],note:"群馬の名所・グルメ・お買物を楽しむ日帰りツアーです。",map:"少林山 達磨堂 高崎市"}
-
 ];
 const KEY="tsudoiToursV7";
 let trips=loadTrips();
@@ -83,7 +72,7 @@ function showTrip(i){const t=trips[i];$("#panel-title").textContent=t.title;$("#
 const checklist=["リード・ハーネス","お水・食器","フード・おやつ","トイレ用品・マナー袋","カート・キャリー","ワクチン等の必要書類","タオル・ウェットティッシュ","飼い主さんの持ち物"];
 function showPanel(key){let title="",body="";
 if(key==="checklist"){title="持ち物リスト";body=checklist.map((x,i)=>`<label class="checkrow"><input type="checkbox" data-check="${i}"> ${x}</label>`).join("")}
-if(key==="dogs"){title="ワンちゃん紹介";body="<p>🐶 桃　🐶 てん　🐶 タロー　🐶 じょんじょん</p><p class='muted'>旅の仲間たち。参加メンバーは旅行ごとに確認してください。</p>"}
+if(key==="dogs"){title="ワンちゃん紹介";body=`<style>.dog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.dog-card{background:#f1f7f3;border-radius:16px;padding:10px;text-align:center;overflow:hidden}.dog-card img{width:100%;height:190px;object-fit:contain;display:block;background:#fff;border-radius:12px}.dog-card h3{margin:8px 0 2px;color:#164d40;font-size:18px}.dog-card p{margin:0;color:#71817a;font-size:13px}@media(min-width:560px){.dog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}</style><p class="muted">写真は送っていただいた元の写真をそのまま掲載しています 🐾</p><div class="dog-grid">${[["つどい","dog_tsudoi.jpg"],["てん","dog_ten.jpg"],["タロー","dog_taro.jpg"],["じょんじょん","dog_jonjon.jpg"],["桃","dog_momo.jpg"]].map(([name,photo])=>`<article class="dog-card"><img src="./${photo}" alt="${name} の写真"><h3>${name}</h3><p>シーズー</p></article>`).join("")}</div><p class="muted">みんなで楽しい旅に出かけよう！</p>`}
 if(key==="news"){title="お知らせ";body="<p>🔔 つどいツアーズへようこそ！</p><p class='muted'>集合時間・行程変更などの最新連絡は主催者からの案内をご確認ください。</p>"}
 if(key==="about"){title="アプリについて";body="<p>つどいツアーズは、ワンちゃんと飼い主さんの旅行を楽しく便利にするアプリです。</p><p class='muted'>このv7は端末内保存を中心とした試作版です。参加者全員で同じデータを共有するには、別途クラウドサーバーの設定が必要です。</p>"}
 if(key==="album"){title="旅行アルバム";body=`<p>写真をこの端末内に保存できます。</p><div class="toolbar"><input id="photo-input" type="file" accept="image/*" multiple><button class="action" id="clear-photos">写真を全削除</button></div><div id="photos" class="photos"></div><p class="muted">写真はこのブラウザ内に保存されます。ほかの参加者とは共有されません。</p>`}
