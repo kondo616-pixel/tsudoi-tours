@@ -75,7 +75,7 @@ function showTrip(i){const t=trips[i];$("#panel-title").textContent=t.title;$("#
 const checklist=["リード・ハーネス","お水・食器","フード・おやつ","トイレ用品・マナー袋","カート・キャリー","ワクチン等の必要書類","タオル・ウェットティッシュ","飼い主さんの持ち物"];
 function showPanel(key){let title="",body="";
 if(key==="checklist"){title="持ち物リスト";body=checklist.map((x,i)=>`<label class="checkrow"><input type="checkbox" data-check="${i}"> ${x}</label>`).join("")}
-if(key==="dogs"){title="ワンちゃん紹介";body="<p>🐶 桃　🐶 つどい　🐶 てん　🐶 タロー　🐶 じょんじょん</p><p class='muted'>旅の仲間たち。参加メンバーは旅行ごとに確認してください。</p>"}
+if(key==="dogs"){title="ワンちゃん紹介";body=`<div class="dog-list"><article class="dog-card"><img src="./dog_momo.jpg" alt="桃" loading="lazy"><b>桃</b></article><article class="dog-card"><img src="./dog_tsudoi.jpg" alt="つどい" loading="lazy"><b>つどい</b></article><article class="dog-card"><img src="./dog_ten.jpg" alt="てん" loading="lazy"><b>てん</b></article><article class="dog-card"><img src="./dog_taro.jpg" alt="タロー" loading="lazy"><b>タロー</b></article><article class="dog-card"><img src="./dog_jonjon.jpg" alt="じょんじょん" loading="lazy"><b>じょんじょん</b></article></div><p class="muted">旅の仲間たち。参加メンバーは旅行ごとに確認してください。</p>`}
 if(key==="news"){title="お知らせ";body="<p>🔔 つどいツアーズへようこそ！</p><p class='muted'>集合時間・行程変更などの最新連絡は主催者からの案内をご確認ください。</p>"}
 if(key==="about"){title="アプリについて";body="<p>つどいツアーズは、ワンちゃんと飼い主さんの旅行を楽しく便利にするアプリです。</p><p class='muted'>このv7は端末内保存を中心とした試作版です。参加者全員で同じデータを共有するには、別途クラウドサーバーの設定が必要です。</p>"}
 if(key==="album"){title="旅行アルバム";body=`<p>写真をこの端末内に保存できます。</p><div class="toolbar"><input id="photo-input" type="file" accept="image/*" multiple><button class="action" id="clear-photos">写真を全削除</button></div><div id="photos" class="photos"></div><p class="muted">写真はこのブラウザ内に保存されます。ほかの参加者とは共有されません。</p>`}
