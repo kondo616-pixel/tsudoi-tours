@@ -57,29 +57,12 @@ const initialTrips=[
 ["14:00","柴又帝釈天【参拝・散策】","東京都葛飾区柴又。お詣りと参道散策"],
 ["15:00","柴又駅近くで買い物","①八百勝（都内一安い八百屋） ②福茂 柴又店（焼き鳥テイクアウト5本で千円）"]
 ],note:"みんなで楽しい思い出をいっぱい作ろうね♪",map:"野口農園 松戸市六実"},
-,{id:"sep26",date:"9/26",day:"日",title:"群馬編",area:"高崎・榛東・吉岡・伊香保・藤岡方面",flyer:"gunma_2027-09-26(3).png",items:[
-["8:00","高坂SA（下り）【現地集合】","関越自動車道 高坂サービスエリア（下り）"],
-["9:00〜9:30","少林山 達磨堂【参拝】","高崎市鼻高町296"],
-["10:30〜11:00","卯三郎こけし【買物】","北群馬郡榛東村長岡1591"],
-["11:00〜11:30","群馬まいたけセンター【買物】","北群馬郡吉岡町上野田1329-571"],
-["11:35〜12:40","庵古堂【昼食】","北群馬郡吉岡町上野田3362-4。水沢うどんと舞茸てんぷら"],
-["12:45〜13:15","水澤観世音【参拝】","渋川市伊香保町水沢214"],
-["13:30〜14:30","伊香保石段街【散策】","渋川市伊香保615"],
-["15:20〜16:20","道の駅 ららん藤岡【買物・現地解散】","藤岡市中1131-8"]
-],note:"群馬の名所・グルメ・お買物を楽しむ日帰りツアーです。",map:"少林山 達磨堂 高崎市"}
-,{id:"sep27",date:"9/27",day:"月",title:"群馬編・2日目",area:"赤城山・沼田・藤岡方面",flyer:"gunma_2027-09-26(3).png",items:[
-["8:30","一棟貸しの宿 焚き火の庭【出発】","渋川市伊香保町557-32"],
-["9:00〜9:30","AKAGIフォトスポット","前橋市富士見町赤城山33"],
-["10:10〜10:40","小林養蜂園【買物】","沼田市利根町大原1617-2"],
-["10:50〜12:20","吹割の滝【散策】＆高桑食堂【昼食】","沼田市利根町追貝197"],
-["12:40〜13:10","生ゆば・豆腐 町田屋 白沢店【買物】","沼田市白沢町上古語父176-1"],
-["13:15〜14:00","JA農産物直売所 食彩の森【買物】","沼田市久屋原町383-10"],
-["14:50〜15:40","道の駅 ららん藤岡【買物】","藤岡市中1131-8"]
-],note:"群馬編2日目。赤城山・沼田・藤岡を巡る旅♪"}
+
+
 ];
 const KEY="tsudoiToursV7";
 let trips=loadTrips();
-function loadTrips(){try{const old=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("tsudoiToursV6"));if(Array.isArray(old)&&old.length){const merged=old.map(t=>{const fresh=initialTrips.find(x=>x.id===t.id);return fresh?{...t,...fresh}:t});initialTrips.forEach(t=>{if(!merged.some(x=>x.id===t.id))merged.push(t)});return merged}return initialTrips}catch{return initialTrips}}
+function loadTrips(){try{const old=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("tsudoiToursV6"));if(Array.isArray(old)&&old.length){const kept=old.filter(t=>t.id!=="sep26"&&t.id!=="sep27");const merged=kept.map(t=>{const fresh=initialTrips.find(x=>x.id===t.id);return fresh?{...t,...fresh}:t});initialTrips.forEach(t=>{if(!merged.some(x=>x.id===t.id))merged.push(t)});return merged}return initialTrips}catch{return initialTrips}}
 function saveTrips(){localStorage.setItem(KEY,JSON.stringify(trips))}
 const $=s=>document.querySelector(s), list=$("#trip-list");
 function mapUrl(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
