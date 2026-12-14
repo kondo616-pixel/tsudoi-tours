@@ -14,3 +14,5 @@
   object-fit: contain !important;
   border-radius: 18px !important;
 }
+
+.dog-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 8px}.dog-card{background:#f4f7f4;border-radius:16px;padding:10px;text-align:center;overflow:hidden}.dog-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px}.dog-card b{display:block;margin-top:7px;font-size:14px;color:#17483f}@media(min-width:600px){.dog-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
