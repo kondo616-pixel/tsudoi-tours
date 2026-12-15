@@ -1,89 +1,17 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff8f0">
-<title>つどいツアーズ</title>
-<style>
-:root{--ink:#34312d;--muted:#81786f;--pink:#f4a7a0;--cream:#fff8f0;--green:#8da98b;--line:#eee3d8;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:#faf7f2;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
-header{background:linear-gradient(135deg,#fff1e7,#f9e4e0);padding:22px 18px 18px;border-bottom:1px solid var(--line)}
-.wrap{max-width:760px;margin:auto} .brand{display:flex;align-items:center;gap:12px}.mark{font-size:34px}.brand h1{font-size:23px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:3px}
-.pill{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 11px;font-size:12px;color:#756b61;margin-top:12px}
-nav{display:flex;gap:7px;overflow:auto;padding:12px 12px;background:#fff;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}
-nav button{border:0;background:#f7f2ed;color:#71685f;border-radius:99px;padding:10px 14px;white-space:nowrap;font-weight:650}
-nav button.active{background:var(--ink);color:#fff}
-main{max-width:760px;margin:auto;padding:18px 14px 90px}.view{display:none}.view.active{display:block}
-h2{font-size:20px;margin:8px 2px 14px}.lead{color:var(--muted);font-size:13px;margin:-7px 2px 16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #6e4e3010}
-.date{font-size:12px;font-weight:750;color:#b36c62}.card h3{font-size:17px;margin:5px 0 8px}.tour-flyer{display:block;width:100%;height:auto;border-radius:14px;margin:12px 0 4px;border:1px solid var(--line)}.meta{font-size:13px;color:var(--muted);line-height:1.7}
-.tag{font-size:11px;border-radius:99px;background:#eef4ec;color:#587454;padding:4px 9px;display:inline-block;margin:4px 4px 0 0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dog{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;text-align:center}.dog .emoji{font-size:36px}.dog b{display:block;margin:4px}.dog small{color:var(--muted)}
-button.primary{border:0;border-radius:12px;background:#526e57;color:#fff;padding:12px 16px;font-weight:700}
-button.secondary{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;color:var(--ink)}
-label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #e4d9cf;border-radius:11px;background:#fff;font:inherit;color:var(--ink)}textarea{min-height:76px}
-form .primary{width:100%;margin-top:14px}.notice{background:#fff6df;border:1px solid #f0dfb4;border-radius:13px;padding:12px;font-size:12px;color:#76623d;line-height:1.6}
-.stats{display:flex;gap:8px}.stat{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.stat strong{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}
-footer{text-align:center;color:#a49a90;font-size:11px;padding:22px}
-@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.card{padding:14px}}
-</style>
-</head>
-<body>
-<header><div class="wrap">
-<div class="brand"><div class="mark">🐾</div><div><h1>つどいツアーズ</h1><div class="sub">わんこと仲間と、楽しいおでかけ。</div></div></div>
-<div class="pill">2027年 ツアー共有アプリ・試作品</div>
-</div></header>
-<nav id="nav">
-<button class="active" data-view="home">🏠 ホーム</button><button data-view="tours">🚙 ツアー予定</button><button data-view="attendance">🙋 出欠登録</button><button data-view="dogs">🐶 ワンコ紹介</button><button data-view="album">📷 アルバム</button><button data-view="admin">⚙️ 管理</button>
-</nav>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17483f"><meta name="description" content="ワンちゃんと一緒に楽しい旅へ。つどいツアーズ">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><title>つどいツアーズ</title>
+<style>.mascots{margin-top:14px}.mascots img{display:block;width:min(100%,560px);height:auto;max-height:150px;object-fit:contain;object-position:left center}.shih-tzu-menu-icon{width:30px;height:30px;object-fit:contain;vertical-align:middle}</style></head>
+<body><header class="hero"><div class="top"><b>🐾 TSUDOI TOURS</b><span>TRAVEL WITH OUR FRIENDS</span></div><h1>つどいツアーズ</h1><p>ワンちゃんと一緒に、楽しい旅へ！</p><div class="mascots"><img src="./shih-tzu-pack-1.png" alt="シーズー5匹"></div></header>
 <main>
-<section class="view active" id="home">
-<h2>こんにちは！🐶</h2><p class="lead">つどいツアーズへようこそ</p>
-<div class="stats"><div class="stat"><strong id="tourCount">8</strong><span>予定ツアー</span></div><div class="stat"><strong>5</strong><span>ワンコ仲間</span></div><div class="stat"><strong id="attCount">0</strong><span>出欠登録</span></div></div>
-<div class="card"><div class="date">NEXT TOUR</div><h3>🍓 いちご狩り＆初詣＆合同誕生日会</h3><div class="meta">2027年2月7日（日）<br>いちごガーデン'ohelo papa' ほか</div><span class="tag">参加受付</span><span class="tag">ワンコ歓迎</span></div>
-<div class="notice">これはAIが作成した操作できる試作品です。入力した出欠や予定は、この端末のブラウザ内に保存されます。まだ仲間とのリアルタイム共有・招待ログインは有効ではありません。</div>
-</section>
-<section class="view" id="tours"><h2>🚙 ツアー予定</h2><p class="lead">2027年のおでかけ計画</p><div id="tourList"></div></section>
-<section class="view" id="attendance"><h2>🙋 出欠登録</h2><p class="lead">参加予定を登録してね</p>
-<form id="attForm" class="card"><label>お名前</label><input id="attName" required placeholder="例：近藤"><label>参加するツアー</label><select id="attTour"></select><label>出欠</label><select id="attStatus"><option>参加</option><option>不参加</option><option>未定</option></select><label>大人（人）</label><input id="attPeople" type="number" min="0" value="1"><label>ワンコ（匹）</label><input id="attDogs" type="number" min="0" value="1"><label>連絡事項</label><textarea id="attNote" placeholder="伝えておきたいこと"></textarea><button class="primary">出欠を登録する</button></form><h2>登録内容</h2><div id="attList"></div></section>
-<section class="view" id="dogs"><h2>🐶 つどいのワンコ仲間</h2><p class="lead">みんなのかわいい家族</p><div class="grid">
-<div class="dog"><div class="emoji">🐶</div><b>てん</b><small>やさしさ最強！の甘えたさん</small></div>
-<div class="dog"><div class="emoji">🐕</div><b>じょんじょん</b><small>食いしん坊レディじょんじょん</small></div>
-<div class="dog"><div class="emoji">🐶</div><b>桃</b><small>みんなのプリンセス桃</small></div>
-<div class="dog"><div class="emoji">🐕</div><b>タロー</b><small>臆病。。でも愛想最強クラス</small></div>
-<div class="dog"><div class="emoji">🐶</div><b>つどい</b><small>塩対応のCOOLボーイ</small></div>
+<section class="welcome"><div><small>WELCOME!</small><h2>みんなで楽しい旅へ出発！</h2><p>旅行予定・行程表・旅の準備をひとまとめ。</p></div><div class="suitcase">🧳</div></section>
+<section><div class="heading"><h2>旅行スケジュール</h2><small>2027 TRIPS</small></div><div id="trip-list" class="trip-list"></div></section>
+<section><div class="heading"><h2>旅のメニュー</h2><small>MENU</small></div><div class="grid">
+ <button data-panel="annual">🗓️<b>年間スケジュール</b><small>2027年度の予定一覧</small></button>
+<button data-panel="album">📷<b>旅行アルバム</b><small>写真を保存・共有</small></button><button data-panel="checklist">🎒<b>持ち物リスト</b><small>準備をチェック</small></button>
+<button data-panel="dogs"><img class="shih-tzu-menu-icon" src="./shih-tzu-pack.png" alt=""><b>ワンちゃん紹介</b><small>旅の仲間たち</small></button><button data-panel="news">🔔<b>お知らせ</b><small>旅行の連絡</small></button>
+<button data-panel="admin">🛠️<b>管理・バックアップ</b><small>予定の編集・引き継ぎ</small></button><button data-panel="about">💚<b>つどいツアーズ</b><small>アプリについて</small></button>
 </div></section>
-<section class="view" id="album"><h2>📷 思い出アルバム</h2><p class="lead">写真とコメントをこの端末に保存</p>
-<form id="photoForm" class="card"><label>写真を選ぶ</label><input id="photoFile" type="file" accept="image/*" required><label>コメント</label><input id="photoCaption" placeholder="楽しかったね！"><button class="primary">アルバムに追加</button></form><div id="photoList"></div></section>
-<section class="view" id="admin"><h2>⚙️ 管理メニュー</h2><p class="lead">ツアー予定を追加できます</p>
-<form id="tourForm" class="card"><label>日付</label><input id="newDate" placeholder="例：2027年11月3日"><label>ツアー名</label><input id="newName" required placeholder="例：秋の紅葉ツアー"><label>行き先・集合場所</label><input id="newPlace" placeholder="場所"><label>内容</label><textarea id="newDesc" placeholder="集合時間や行程など"></textarea><button class="primary">ツアーを追加</button></form>
-<div class="notice">試作品のため、この管理画面にパスワード保護はありません。実運用では管理者・招待メンバーの権限設定が必要です。</div>
-</section>
-<footer>つどいツアーズ · made with care 🐾</footer>
-</main>
-<script>
-const initial=[
-["2027年2月7日（日）","いちご狩り＆初詣＆合同誕生日会","船橋・松戸周辺","いちご狩り、初詣、合同誕生日会"],
-["2027年2月28日（日）","シーフェス吉見","埼玉・吉見","詳細は幹事からのお知らせを確認してください"],
-["2027年3月14日（日）","鋸山ツアーズ","千葉・鋸山","詳細は幹事からのお知らせを確認してください"],
-["2027年4月18日（日）〜19日（月）","那須ツアーズ","栃木・那須","1泊2日ツアー"],
-["2027年5月16日（日）","三浦半島ツアーズ","神奈川・三浦半島","横須賀・三崎港などを巡るツアー"],
-["2027年6月6日（日）","佐原ツアーズ","千葉・香取市佐原","水郷佐原あやめパークなど"],
-["2027年9月5日（日）","梨狩り＆ツアーズ","千葉","詳細は幹事からのお知らせを確認してください"],
-["2027年10月8日（金）〜10日（日）","シーフェス山中湖＆ツアーズ","山梨・山中湖","詳細は幹事からのお知らせを確認してください"],
-["2027年10月31日（日）","寅さんサミット","東京・柴又","詳細は幹事からのお知らせを確認してください"],
-["2027年9月26日（日）","九十九里成田編","湾岸幕張PA(下り)集合 → 九十九里・成田","8:00集合／9:00 あられちゃん家／9:45 げんきの里ひまわり／10:30 中里海水浴場／11:30 活き活き家 東金店／13:20 ひこうきの丘／14:15 成田山新勝寺／16:00現地解散","assets/九十九里成田編_行程表.webp"]
-];
-const get=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));
-let tours=get("ts_tours",initial), atts=get("ts_atts",[]), photos=get("ts_photos",[]);
-if(!tours.some(t=>t[1]==="九十九里成田編")){const added=initial.find(t=>t[1]==="九十九里成田編");if(added){tours.push(added);localStorage.setItem("ts_tours",JSON.stringify(tours));}}
-const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function renderTours(){document.getElementById("tourList").innerHTML=tours.map(t=>`<article class="card"><div class="date">${esc(t[0])}</div><h3>🚙 ${esc(t[1])}</h3><div class="meta">📍 ${esc(t[2])}<br>${esc(t[3])}</div>${t[4]?`<img class="tour-flyer" src="${esc(t[4])}" alt="${esc(t[1])} 行程表">`:""}</article>`).join("");document.getElementById("attTour").innerHTML=tours.map((t,i)=>`<option value="${i}">${esc(t[1])}</option>`).join("");document.getElementById("tourCount").textContent=tours.length}
-function renderAtt(){document.getElementById("attCount").textContent=atts.length;document.getElementById("attList").innerHTML=atts.map(a=>`<div class="card"><b>${esc(a.name)}：${esc(a.status)}</b><div class="meta">${esc(tours[a.tour]?.[1]||"ツアー")} ／ 大人${a.people}人・ワンコ${a.dogs}匹<br>${esc(a.note)}</div></div>`).join("")||'<p class="meta">まだ登録はありません。</p>'}
-function renderPhotos(){document.getElementById("photoList").innerHTML=photos.map(p=>`<div class="card"><img src="${p.src}" style="width:100%;border-radius:12px"><p>${esc(p.caption)}</p></div>`).join("")}
-renderTours();renderAtt();renderPhotos();
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===""+b.dataset.view))});
-document.getElementById("attForm").onsubmit=e=>{e.preventDefault();atts.push({name:attName.value,tour:+attTour.value,status:attStatus.value,people:attPeople.value,dogs:attDogs.value,note:attNote.value});localStorage.setItem("ts_atts",JSON.stringify(atts));e.target.reset();attPeople.value=1;attDogs.value=1;renderAtt();alert("出欠を登録したよ！")};
-document.getElementById("tourForm").onsubmit=e=>{e.preventDefault();tours.push([newDate.value,newName.value,newPlace.value,newDesc.value]);localStorage.setItem("ts_tours",JSON.stringify(tours));e.target.reset();renderTours();alert("ツアーを追加したよ！")};
-document.getElementById("photoForm").onsubmit=e=>{e.preventDefault();const f=photoFile.files[0],r=new FileReader();r.onload=()=>{photos.unshift({src:r.result,caption:photoCaption.value});localStorage.setItem("ts_photos",JSON.stringify(photos));renderPhotos();e.target.reset()};r.readAsDataURL(f)};
-</script></body></html>
+<section class="panel" id="panel"><h2 id="panel-title">旅の情報</h2><div id="panel-body"><p>旅行カードをタップすると、行程と地図、共有メニューが表示されます。</p></div></section>
+<p class="disclaimer">※行程は過去に共有された計画情報の一部です。未確定箇所は正式行程表でご確認ください。</p>
+</main><nav><button class="selected" data-nav="home">🏠<small>ホーム</small></button><button data-nav="trips">🗓️<small>旅行予定</small></button><button data-nav="admin">🛠️<small>管理</small></button><button data-nav="checklist">🎒<small>持ち物</small></button></nav><footer>© つどいツアーズ</footer><script src="app.js"></script></body></html>
