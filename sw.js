@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tsudoi-tours-v32';
+const CACHE_NAME = 'tsudoi-tours-v33';
 const ASSETS = [
   './',
   './index.html',
